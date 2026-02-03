@@ -1,0 +1,316 @@
+/**
+ * DirectMind Settings JavaScript
+ */
+
+(function() {
+  'use strict';
+
+  // Current settings
+  let settings = {
+    blockingMode: 'fullPage',
+    enableUrlCheck: true,
+    enableBehaviorAnalysis: true,
+    enableFileScanning: true,
+    enableApiChecks: true
+  };
+
+  /**
+   * Initialize settings page
+   */
+  async function init() {
+    // Set up navigation
+    setupNavigation();
+
+    // Load settings
+    await loadSettings();
+
+    // Load whitelist
+    await loadWhitelist();
+
+    // Load history
+    await loadHistory();
+
+    // Set up event listeners
+    setupEventListeners();
+
+    // Handle URL hash for direct navigation
+    handleHashChange();
+  }
+
+  /**
+   * Set up sidebar navigation
+   */
+  function setupNavigation() {
+    const navItems = document.querySelectorAll('.nav-item');
+
+    navItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        const section = item.dataset.section;
+
+        // Update active nav
+        navItems.forEach(n => n.classList.remove('active'));
+        item.classList.add('active');
+
+        // Show section
+        document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(section).classList.add('active');
+
+        // Update URL hash
+        window.location.hash = section;
+      });
+    });
+
+    // Handle hash changes
+    window.addEventListener('hashchange', handleHashChange);
+  }
+
+  /**
+   * Handle URL hash change
+   */
+  function handleHashChange() {
+    const hash = window.location.hash.replace('#', '') || 'general';
+    const navItem = document.querySelector(`.nav-item[data-section="${hash}"]`);
+    if (navItem) {
+      navItem.click();
+    }
+  }
+
+  /**
+   * Load settings from storage
+   */
+  async function loadSettings() {
+    return new Promise((resolve) => {
+      chrome.storage.sync.get(['settings', 'safeBrowsingApiKey', 'virusTotalApiKey'], (result) => {
+        if (result.settings) {
+          settings = { ...settings, ...result.settings };
+        }
+
+        // Update UI
+        updateSettingsUI();
+
+        // Load API keys
+        if (result.safeBrowsingApiKey) {
+          document.getElementById('safeBrowsingApiKey').value = result.safeBrowsingApiKey;
+        }
+        if (result.virusTotalApiKey) {
+          document.getElementById('virusTotalApiKey').value = result.virusTotalApiKey;
+        }
+
+        resolve();
+      });
+    });
+  }
+
+  /**
+   * Update settings UI from state
+   */
+  function updateSettingsUI() {
+    // Blocking mode
+    const blockingModeRadio = document.querySelector(`input[name="blockingMode"][value="${settings.blockingMode}"]`);
+    if (blockingModeRadio) {
+      blockingModeRadio.checked = true;
+    }
+
+    // Detection toggles
+    document.getElementById('enableUrlCheck').checked = settings.enableUrlCheck;
+    document.getElementById('enableBehaviorAnalysis').checked = settings.enableBehaviorAnalysis;
+    document.getElementById('enableFileScanning').checked = settings.enableFileScanning;
+    document.getElementById('enableApiChecks').checked = settings.enableApiChecks;
+  }
+
+  /**
+   * Save settings to storage
+   */
+  async function saveSettings() {
+    return new Promise((resolve) => {
+      chrome.storage.sync.set({ settings }, () => {
+        // Notify background script
+        chrome.runtime.sendMessage({ type: 'UPDATE_SETTINGS', settings });
+        resolve();
+      });
+    });
+  }
+
+  /**
+   * Load whitelist
+   */
+  async function loadWhitelist() {
+    return new Promise((resolve) => {
+      chrome.runtime.sendMessage({ type: 'GET_WHITELIST' }, (whitelist) => {
+        renderWhitelist(whitelist || []);
+        resolve();
+      });
+    });
+  }
+
+  /**
+   * Render whitelist items
+   */
+  function renderWhitelist(whitelist) {
+    const container = document.getElementById('whitelist-items');
+
+    if (whitelist.length === 0) {
+      container.innerHTML = '<div class="empty-state">No sites whitelisted</div>';
+      return;
+    }
+
+    container.innerHTML = whitelist.map(domain => `
+      <div class="whitelist-item">
+        <span class="domain">${escapeHtml(domain)}</span>
+        <button class="remove-btn" data-domain="${escapeHtml(domain)}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+    `).join('');
+
+    // Add remove handlers
+    container.querySelectorAll('.remove-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const domain = btn.dataset.domain;
+        await chrome.runtime.sendMessage({ type: 'REMOVE_FROM_WHITELIST', entry: domain });
+        loadWhitelist();
+      });
+    });
+  }
+
+  /**
+   * Load threat history
+   */
+  async function loadHistory() {
+    return new Promise((resolve) => {
+      chrome.runtime.sendMessage({ type: 'GET_RECENT_THREATS', limit: 50 }, (threats) => {
+        renderHistory(threats || []);
+        resolve();
+      });
+    });
+  }
+
+  /**
+   * Render history items
+   */
+  function renderHistory(threats) {
+    const container = document.getElementById('history-list');
+
+    if (threats.length === 0) {
+      container.innerHTML = '<div class="empty-state">No threats recorded</div>';
+      return;
+    }
+
+    container.innerHTML = threats.map(threat => {
+      const threatType = threat.threats?.[0]?.type || 'Unknown Threat';
+      const time = new Date(threat.timestamp).toLocaleString();
+
+      return `
+        <div class="history-item">
+          <div class="threat-type">${formatThreatType(threatType)}</div>
+          <div class="threat-url">${escapeHtml(threat.url)}</div>
+          <div class="threat-time">${time}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /**
+   * Set up event listeners
+   */
+  function setupEventListeners() {
+    // Blocking mode
+    document.querySelectorAll('input[name="blockingMode"]').forEach(radio => {
+      radio.addEventListener('change', async (e) => {
+        settings.blockingMode = e.target.value;
+        await saveSettings();
+      });
+    });
+
+    // Detection toggles
+    ['enableUrlCheck', 'enableBehaviorAnalysis', 'enableFileScanning', 'enableApiChecks'].forEach(id => {
+      document.getElementById(id).addEventListener('change', async (e) => {
+        settings[id] = e.target.checked;
+        await saveSettings();
+      });
+    });
+
+    // API key visibility toggles
+    document.querySelectorAll('.btn-toggle-visibility').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.target;
+        const input = document.getElementById(targetId);
+        if (input.type === 'password') {
+          input.type = 'text';
+          btn.textContent = 'Hide';
+        } else {
+          input.type = 'password';
+          btn.textContent = 'Show';
+        }
+      });
+    });
+
+    // Save API keys
+    document.getElementById('save-api-keys').addEventListener('click', async () => {
+      const safeBrowsingApiKey = document.getElementById('safeBrowsingApiKey').value.trim();
+      const virusTotalApiKey = document.getElementById('virusTotalApiKey').value.trim();
+
+      await chrome.storage.sync.set({ safeBrowsingApiKey, virusTotalApiKey });
+
+      alert('API keys saved successfully!');
+    });
+
+    // Add to whitelist
+    document.getElementById('add-whitelist').addEventListener('click', async () => {
+      const input = document.getElementById('whitelist-input');
+      const domain = input.value.trim().toLowerCase();
+
+      if (!domain) return;
+
+      // Validate domain format
+      if (!/^[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,}$/i.test(domain)) {
+        alert('Please enter a valid domain (e.g., example.com)');
+        return;
+      }
+
+      await chrome.runtime.sendMessage({ type: 'ADD_TO_WHITELIST', entry: domain });
+      input.value = '';
+      loadWhitelist();
+    });
+
+    // Clear history
+    document.getElementById('clear-history').addEventListener('click', async () => {
+      if (confirm('Are you sure you want to clear all threat history?')) {
+        await chrome.runtime.sendMessage({ type: 'CLEAR_HISTORY' });
+        loadHistory();
+      }
+    });
+  }
+
+  /**
+   * Format threat type for display
+   */
+  function formatThreatType(type) {
+    const typeMap = {
+      'MALWARE': 'Malware',
+      'SOCIAL_ENGINEERING': 'Phishing',
+      'UNWANTED_SOFTWARE': 'Unwanted Software',
+      'BLACKLISTED_DOMAIN': 'Blacklisted Domain',
+      'MALICIOUS_URL': 'Malicious URL',
+      'CRYPTO_MINER': 'Crypto Miner',
+      'KEYLOGGER_SUSPECTED': 'Keylogger',
+      'CLIPBOARD_HIJACK': 'Clipboard Hijack'
+    };
+    return typeMap[type] || type;
+  }
+
+  /**
+   * Escape HTML
+   */
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // Initialize
+  document.addEventListener('DOMContentLoaded', init);
+})();

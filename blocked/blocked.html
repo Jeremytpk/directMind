@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Blocked - DirectMind</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <div class="container">
+    <div class="shield-icon">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+      </svg>
+    </div>
+
+    <h1>Site Blocked</h1>
+    <p class="subtitle">DirectMind has blocked this page for your safety</p>
+
+    <div class="url-display">
+      <span class="label">Blocked URL:</span>
+      <span id="blocked-url" class="url"></span>
+    </div>
+
+    <div id="threats-section" class="threats-section">
+      <h2>Threats Detected</h2>
+      <div id="threats-list" class="threats-list"></div>
+    </div>
+
+    <div id="warnings-section" class="warnings-section" style="display: none;">
+      <h2>Warnings</h2>
+      <div id="warnings-list" class="warnings-list"></div>
+    </div>
+
+    <div class="actions">
+      <button id="go-back" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+        </svg>
+        Go Back
+      </button>
+
+      <button id="proceed-anyway" class="btn btn-danger">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+        </svg>
+        Proceed Anyway (Not Recommended)
+      </button>
+    </div>
+
+    <div class="info-box">
+      <h3>Why was this page blocked?</h3>
+      <p>
+        DirectMind detected potential security threats on this page that could harm your computer or steal your personal information.
+        This could include malware, phishing attempts, crypto miners, or other malicious content.
+      </p>
+      <p>
+        If you believe this is a mistake, you can add this site to your whitelist and proceed.
+        However, we strongly recommend against visiting sites flagged as dangerous.
+      </p>
+    </div>
+
+    <div class="footer">
+      <span>Protected by DirectMind</span>
+      <a href="#" id="open-settings">Settings</a>
+    </div>
+  </div>
+
+  <script src="blocked.js"></script>
+</body>
+</html>

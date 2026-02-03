@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-02-03",
+  "domains": [
+    "malware.testing.google.test",
+    "testsafebrowsing.appspot.com",
+    "wicar.org",
+    "malware.wicar.org",
+    "eicar.org",
+    "eicar.eu",
+    "eicar.com",
+    "coinhive.com",
+    "coin-hive.com",
+    "cryptoloot.pro",
+    "crypto-loot.com",
+    "jsecoin.com",
+    "authedmine.com",
+    "minero.cc",
+    "webminepool.com",
+    "browsermine.com",
+    "ppoi.org",
+    "1q2w3.fun",
+    "freecontent.stream",
+    "miner.pr0gramm.com"
+  ],
+  "patterns": [
+    "coinhive\\.min\\.js",
+    "cryptonight\\.wasm",
+    "miner\\.start\\(",
+    "eval\\(atob\\(",
+    "document\\.write\\(unescape\\(",
+    "fromCharCode\\.apply\\(null",
+    "\\\\x[0-9a-f]{2}\\\\x[0-9a-f]{2}\\\\x[0-9a-f]{2}",
+    "String\\.fromCharCode\\(\\d+,\\d+,\\d+",
+    "\\/\\/[a-z0-9]{32}\\.com",
+    "tracking\\.?pixel",
+    "clickjacking",
+    "base64.*decode.*eval"
+  ],
+  "categories": {
+    "malware": [
+      "malware.testing.google.test",
+      "wicar.org",
+      "malware.wicar.org",
+      "eicar.org",
+      "eicar.eu",
+      "eicar.com"
+    ],
+    "crypto_mining": [
+      "coinhive.com",
+      "coin-hive.com",
+      "cryptoloot.pro",
+      "crypto-loot.com",
+      "jsecoin.com",
+      "authedmine.com",
+      "minero.cc",
+      "webminepool.com",
+      "browsermine.com"
+    ],
+    "phishing": [],
+    "malvertising": [
+      "ppoi.org",
+      "1q2w3.fun",
+      "freecontent.stream"
+    ]
+  },
+  "testUrls": {
+    "safeBrowsingMalware": "https://testsafebrowsing.appspot.com/s/malware.html",
+    "safeBrowsingPhishing": "https://testsafebrowsing.appspot.com/s/phishing.html",
+    "safeBrowsingUnwanted": "https://testsafebrowsing.appspot.com/s/unwanted.html",
+    "wicarEicar": "https://malware.wicar.org/data/eicar.com",
+    "wicarJsLocker": "https://malware.wicar.org/data/js_crypto_miner.html",
+    "eicarTestFile": "https://www.eicar.org/download/eicar.com"
+  }
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DirectMind Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-page">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="shield-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+            </svg>
+          </div>
+          <span>DirectMind</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#general" class="nav-item active" data-section="general">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+          </svg>
+          General
+        </a>
+        <a href="#detection" class="nav-item" data-section="detection">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+          </svg>
+          Detection
+        </a>
+        <a href="#api" class="nav-item" data-section="api">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+          </svg>
+          API Keys
+        </a>
+        <a href="#whitelist" class="nav-item" data-section="whitelist">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+          Whitelist
+        </a>
+        <a href="#history" class="nav-item" data-section="history">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+          </svg>
+          History
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- General Settings -->
+      <section id="general" class="settings-section active">
+        <h1>General Settings</h1>
+
+        <div class="setting-group">
+          <h2>Blocking Mode</h2>
+          <p class="setting-description">Choose how DirectMind alerts you about threats</p>
+
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="blockingMode" value="fullPage" checked>
+              <span class="radio-label">
+                <strong>Full Page Block</strong>
+                <span>Replace dangerous pages with a warning screen</span>
+              </span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="blockingMode" value="popup">
+              <span class="radio-label">
+                <strong>Popup Warning</strong>
+                <span>Show a notification popup while page loads</span>
+              </span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="blockingMode" value="banner">
+              <span class="radio-label">
+                <strong>Banner Alert</strong>
+                <span>Display a warning banner at the top of the page</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detection Settings -->
+      <section id="detection" class="settings-section">
+        <h1>Detection Settings</h1>
+
+        <div class="setting-group">
+          <h2>Detection Methods</h2>
+          <p class="setting-description">Enable or disable specific threat detection features</p>
+
+          <div class="toggle-group">
+            <label class="toggle-option">
+              <div class="toggle-info">
+                <strong>URL Checking</strong>
+                <span>Check URLs against blacklists and suspicious patterns</span>
+              </div>
+              <input type="checkbox" id="enableUrlCheck" checked>
+              <span class="toggle-switch"></span>
+            </label>
+
+            <label class="toggle-option">
+              <div class="toggle-info">
+                <strong>Behavior Analysis</strong>
+                <span>Detect crypto miners, keyloggers, and suspicious scripts</span>
+              </div>
+              <input type="checkbox" id="enableBehaviorAnalysis" checked>
+              <span class="toggle-switch"></span>
+            </label>
+
+            <label class="toggle-option">
+              <div class="toggle-info">
+                <strong>File Scanning</strong>
+                <span>Analyze downloaded files for threats</span>
+              </div>
+              <input type="checkbox" id="enableFileScanning" checked>
+              <span class="toggle-switch"></span>
+            </label>
+
+            <label class="toggle-option">
+              <div class="toggle-info">
+                <strong>External API Checks</strong>
+                <span>Use Google Safe Browsing and VirusTotal APIs</span>
+              </div>
+              <input type="checkbox" id="enableApiChecks" checked>
+              <span class="toggle-switch"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- API Settings -->
+      <section id="api" class="settings-section">
+        <h1>API Configuration</h1>
+
+        <div class="setting-group">
+          <h2>Google Safe Browsing API</h2>
+          <p class="setting-description">
+            Get your API key from <a href="https://console.cloud.google.com/apis/credentials" target="_blank">Google Cloud Console</a>
+          </p>
+          <div class="input-group">
+            <input type="password" id="safeBrowsingApiKey" placeholder="Enter your API key">
+            <button class="btn-toggle-visibility" data-target="safeBrowsingApiKey">Show</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h2>VirusTotal API</h2>
+          <p class="setting-description">
+            Get your API key from <a href="https://www.virustotal.com/gui/my-apikey" target="_blank">VirusTotal</a>
+          </p>
+          <div class="input-group">
+            <input type="password" id="virusTotalApiKey" placeholder="Enter your API key">
+            <button class="btn-toggle-visibility" data-target="virusTotalApiKey">Show</button>
+          </div>
+        </div>
+
+        <button id="save-api-keys" class="btn btn-primary">Save API Keys</button>
+      </section>
+
+      <!-- Whitelist -->
+      <section id="whitelist" class="settings-section">
+        <h1>Whitelist</h1>
+        <p class="section-description">Sites on this list will not be checked for threats</p>
+
+        <div class="setting-group">
+          <div class="input-group">
+            <input type="text" id="whitelist-input" placeholder="Enter domain (e.g., example.com)">
+            <button id="add-whitelist" class="btn btn-primary">Add</button>
+          </div>
+
+          <div id="whitelist-items" class="whitelist-items">
+            <div class="empty-state">No sites whitelisted</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- History -->
+      <section id="history" class="settings-section">
+        <h1>Threat History</h1>
+
+        <div class="history-actions">
+          <button id="clear-history" class="btn btn-danger">Clear History</button>
+        </div>
+
+        <div id="history-list" class="history-list">
+          <div class="empty-state">No threats recorded</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>
