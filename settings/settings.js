@@ -14,6 +14,12 @@
     enableApiChecks: true
   };
 
+  // Admin access state
+  let adminUnlocked = false;
+  let clickCount = 0;
+  let clickTimer = null;
+  const TRIPLE_CLICK_DELAY = 400;
+
   /**
    * Initialize settings page
    */
@@ -32,6 +38,12 @@
 
     // Set up event listeners
     setupEventListeners();
+
+    // Set up admin access
+    setupAdminAccess();
+
+    // Check if admin was previously unlocked in this session
+    checkAdminSession();
 
     // Handle URL hash for direct navigation
     handleHashChange();
@@ -69,7 +81,14 @@
    * Handle URL hash change
    */
   function handleHashChange() {
-    const hash = window.location.hash.replace('#', '') || 'general';
+    let hash = window.location.hash.replace('#', '') || 'general';
+
+    // Prevent direct navigation to API if not unlocked
+    if (hash === 'api' && !adminUnlocked) {
+      hash = 'general';
+      window.location.hash = 'general';
+    }
+
     const navItem = document.querySelector(`.nav-item[data-section="${hash}"]`);
     if (navItem) {
       navItem.click();
@@ -309,6 +328,157 @@
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+  }
+
+  /**
+   * Check if admin was previously unlocked in session
+   */
+  function checkAdminSession() {
+    const unlocked = sessionStorage.getItem('adminUnlocked');
+    if (unlocked === 'true') {
+      adminUnlocked = true;
+      revealApiTab();
+    }
+  }
+
+  /**
+   * Set up admin access (triple-click on General tab)
+   */
+  function setupAdminAccess() {
+    const generalNavItem = document.querySelector('.nav-item[data-section="general"]');
+    const apiNavItem = document.querySelector('.nav-item[data-section="api"]');
+    const modal = document.getElementById('admin-auth-modal');
+    const cancelBtn = document.getElementById('auth-cancel');
+    const submitBtn = document.getElementById('auth-submit');
+    const countryInput = document.getElementById('auth-country');
+    const passcodeInput = document.getElementById('auth-passcode');
+    const errorMsg = document.getElementById('auth-error');
+
+    let apiClickCount = 0;
+    let apiClickTimer = null;
+
+    // Triple-click detection on General tab to show API
+    generalNavItem.addEventListener('click', () => {
+      if (adminUnlocked) return;
+
+      clickCount++;
+
+      if (clickTimer) {
+        clearTimeout(clickTimer);
+      }
+
+      if (clickCount >= 3) {
+        clickCount = 0;
+        showAuthModal();
+      } else {
+        clickTimer = setTimeout(() => {
+          clickCount = 0;
+        }, TRIPLE_CLICK_DELAY);
+      }
+    });
+
+    // Triple-click detection on API tab to hide it
+    apiNavItem.addEventListener('click', () => {
+      if (!adminUnlocked) return;
+
+      apiClickCount++;
+
+      if (apiClickTimer) {
+        clearTimeout(apiClickTimer);
+      }
+
+      if (apiClickCount >= 3) {
+        apiClickCount = 0;
+        hideApiTab();
+      } else {
+        apiClickTimer = setTimeout(() => {
+          apiClickCount = 0;
+        }, TRIPLE_CLICK_DELAY);
+      }
+    });
+
+    // Cancel button
+    cancelBtn.addEventListener('click', () => {
+      hideAuthModal();
+    });
+
+    // Submit button
+    submitBtn.addEventListener('click', () => {
+      verifyCredentials();
+    });
+
+    // Enter key to submit
+    passcodeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        verifyCredentials();
+      }
+    });
+
+    // Close modal on backdrop click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        hideAuthModal();
+      }
+    });
+
+    function showAuthModal() {
+      modal.classList.add('active');
+      countryInput.value = '';
+      passcodeInput.value = '';
+      errorMsg.classList.remove('visible');
+      countryInput.focus();
+    }
+
+    function hideAuthModal() {
+      modal.classList.remove('active');
+    }
+
+    function verifyCredentials() {
+      const country = countryInput.value.trim();
+      const passcode = passcodeInput.value.trim();
+      const secret = 'jeremytopaka@gmail.com';
+
+      if (country === secret && passcode === secret) {
+        adminUnlocked = true;
+        sessionStorage.setItem('adminUnlocked', 'true');
+        hideAuthModal();
+        revealApiTab();
+      } else {
+        errorMsg.textContent = 'Invalid credentials';
+        errorMsg.classList.add('visible');
+        passcodeInput.value = '';
+        passcodeInput.focus();
+      }
+    }
+  }
+
+  /**
+   * Reveal the API tab in navigation
+   */
+  function revealApiTab() {
+    const apiNavItem = document.querySelector('.nav-item[data-section="api"]');
+    if (apiNavItem) {
+      apiNavItem.classList.add('revealed');
+    }
+  }
+
+  /**
+   * Hide the API tab and switch to General
+   */
+  function hideApiTab() {
+    adminUnlocked = false;
+    sessionStorage.removeItem('adminUnlocked');
+
+    const apiNavItem = document.querySelector('.nav-item[data-section="api"]');
+    if (apiNavItem) {
+      apiNavItem.classList.remove('revealed');
+    }
+
+    // Switch to General tab
+    const generalNavItem = document.querySelector('.nav-item[data-section="general"]');
+    if (generalNavItem) {
+      generalNavItem.click();
+    }
   }
 
   // Initialize
