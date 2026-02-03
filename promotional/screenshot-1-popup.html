@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DirectMind - Popup Screenshot</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 40px;
+    }
+    .screenshot-container {
+      width: 1280px;
+      height: 800px;
+      background: #f5f5f5;
+      border-radius: 20px;
+      padding: 60px;
+      display: flex;
+      gap: 60px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .left-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 30px;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .logo-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 40px;
+    }
+    .logo-text h1 {
+      font-size: 48px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 5px;
+    }
+    .logo-text p {
+      font-size: 18px;
+      color: #666;
+    }
+    .tagline {
+      font-size: 28px;
+      line-height: 1.5;
+      color: #333;
+      font-weight: 500;
+    }
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 18px;
+      color: #555;
+    }
+    .feature-item::before {
+      content: "✓";
+      width: 30px;
+      height: 30px;
+      background: #4CAF50;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .right-section {
+      width: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .popup-demo {
+      width: 380px;
+      background: #0f0f1a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+    .popup-header {
+      background: #1a1a2e;
+      padding: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .popup-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+    }
+    .popup-logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .popup-logo span {
+      font-weight: 600;
+      font-size: 18px;
+    }
+    .popup-body {
+      padding: 20px;
+    }
+    .status-box {
+      background: rgba(76, 175, 80, 0.1);
+      border: 2px solid #4CAF50;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .status-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+    .status-text {
+      color: #4CAF50;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat-item {
+      background: #1a1a2e;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-value {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      color: #4CAF50;
+      margin-bottom: 5px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .action-btn {
+      background: rgba(76, 175, 80, 0.2);
+      border: 1px solid rgba(76, 175, 80, 0.3);
+      color: #4CAF50;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="screenshot-container">
+    <div class="left-section">
+      <div class="logo-area">
+        <div class="logo-icon">🛡️</div>
+        <div class="logo-text">
+          <h1>DirectMind</h1>
+          <p>Browser Security Extension</p>
+        </div>
+      </div>
+      <div class="tagline">
+        Protect yourself from malicious websites, suspicious scripts, and dangerous downloads
+      </div>
+      <div class="features">
+        <div class="feature-item">Real-time threat detection</div>
+        <div class="feature-item">Crypto mining prevention</div>
+        <div class="feature-item">Keylogger protection</div>
+        <div class="feature-item">Gmail security features</div>
+        <div class="feature-item">Comprehensive threat history</div>
+      </div>
+    </div>
+    <div class="right-section">
+      <div class="popup-demo">
+        <div class="popup-header">
+          <div class="popup-logo">
+            <div class="popup-logo-icon">🛡️</div>
+            <span>DirectMind</span>
+          </div>
+        </div>
+        <div class="popup-body">
+          <div class="status-box">
+            <div class="status-icon">✓</div>
+            <div class="status-text">Protected</div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value">12</span>
+              <span class="stat-label">Today</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">87</span>
+              <span class="stat-label">This Week</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">342</span>
+              <span class="stat-label">Total</span>
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="action-btn">🔍 Scan Current Page</button>
+            <button class="action-btn">+ Whitelist This Site</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

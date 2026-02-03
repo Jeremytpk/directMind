@@ -24,6 +24,11 @@
       "matches": ["<all_urls>"],
       "js": ["content/content-script.js"],
       "run_at": "document_start"
+    },
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content/gmail-content.js"],
+      "run_at": "document_idle"
     }
   ],
   "action": {

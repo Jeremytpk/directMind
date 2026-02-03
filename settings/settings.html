@@ -12,11 +12,7 @@
     <aside class="sidebar">
       <div class="sidebar-header">
         <div class="logo">
-          <div class="shield-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
-            </svg>
-          </div>
+          <img src="../icons/icon48.png" alt="DirectMind" class="logo-icon-img">
           <span>DirectMind</span>
         </div>
       </div>
@@ -33,11 +29,17 @@
           </svg>
           Detection
         </a>
-        <a href="#api" class="nav-item" data-section="api">
+        <a href="#api" class="nav-item nav-item-hidden" data-section="api">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
             <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
           </svg>
           API Keys
+        </a>
+        <a href="#gmail" class="nav-item" data-section="gmail">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          Gmail
         </a>
         <a href="#whitelist" class="nav-item" data-section="whitelist">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -50,6 +52,12 @@
             <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
           </svg>
           History
+        </a>
+        <a href="#about" class="nav-item" data-section="about">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+          </svg>
+          About
         </a>
       </nav>
     </aside>
@@ -167,6 +175,96 @@
         <button id="save-api-keys" class="btn btn-primary">Save API Keys</button>
       </section>
 
+      <!-- Gmail Settings -->
+      <section id="gmail" class="settings-section">
+        <h1>Gmail Smart Features</h1>
+        <p class="section-description">Configure intelligent email management for Gmail</p>
+
+        <div class="setting-group">
+          <h2>Smart Email Features</h2>
+          <p class="setting-description">Enable or disable Gmail smart features</p>
+
+          <div class="toggle-group">
+            <label class="toggle-option">
+              <div class="toggle-info">
+                <strong>Important Email Detection</strong>
+                <span>Highlight and notify about potentially important emails</span>
+              </div>
+              <input type="checkbox" id="enableImportantDetection" checked>
+              <span class="toggle-switch"></span>
+            </label>
+
+            <label class="toggle-option">
+              <div class="toggle-info">
+                <strong>Unsubscribe Suggestions</strong>
+                <span>Suggest senders to unsubscribe from based on engagement</span>
+              </div>
+              <input type="checkbox" id="enableUnsubscribeSuggestions" checked>
+              <span class="toggle-switch"></span>
+            </label>
+
+            <label class="toggle-option">
+              <div class="toggle-info">
+                <strong>Auto-Delete Feature</strong>
+                <span>Enable automatic deletion of emails from blocked senders</span>
+              </div>
+              <input type="checkbox" id="enableAutoDelete" checked>
+              <span class="toggle-switch"></span>
+            </label>
+
+            <label class="toggle-option">
+              <div class="toggle-info">
+                <strong>Important Email Notifications</strong>
+                <span>Show banner notifications for high-priority emails</span>
+              </div>
+              <input type="checkbox" id="enableImportantNotifications" checked>
+              <span class="toggle-switch"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h2>Engagement Threshold</h2>
+          <p class="setting-description">Emails from senders with engagement below this score will be suggested for unsubscribe</p>
+          <div class="range-group">
+            <input type="range" id="engagementThreshold" min="10" max="60" value="40">
+            <span id="engagementThresholdValue" class="range-value">40%</span>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h2>Auto-Delete Rules</h2>
+          <p class="setting-description">Emails from these senders will be automatically deleted</p>
+          <div id="autodelete-rules" class="whitelist-items">
+            <div class="empty-state">No auto-delete rules set</div>
+          </div>
+          <div class="input-group" style="margin-top: 12px;">
+            <input type="email" id="autodelete-input" placeholder="Enter email address to auto-delete">
+            <button id="add-autodelete" class="btn btn-primary">Add</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h2>Engagement Data</h2>
+          <p class="setting-description">View and manage tracked sender engagement</p>
+          <div class="engagement-stats">
+            <div class="stat-card">
+              <span class="stat-value" id="total-senders">0</span>
+              <span class="stat-label">Tracked Senders</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="low-engagement-count">0</span>
+              <span class="stat-label">Low Engagement</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="autodelete-count">0</span>
+              <span class="stat-label">Auto-Delete Rules</span>
+            </div>
+          </div>
+          <button id="clear-engagement" class="btn btn-secondary" style="margin-top: 12px;">Reset Engagement Data</button>
+        </div>
+      </section>
+
       <!-- Whitelist -->
       <section id="whitelist" class="settings-section">
         <h1>Whitelist</h1>
@@ -196,7 +294,183 @@
           <div class="empty-state">No threats recorded</div>
         </div>
       </section>
+
+      <!-- About -->
+      <section id="about" class="settings-section">
+        <h1>About DirectMind</h1>
+
+        <div class="about-container">
+          <div class="about-header">
+            <div class="about-logo">
+              <img src="../icons/icon48.png" alt="DirectMind Logo" class="about-logo-img">
+            </div>
+            <h2 class="about-title">DirectMind</h2>
+            <p class="about-tagline">Protect yourself from malicious websites, suspicious scripts, and dangerous downloads</p>
+          </div>
+
+          <div class="about-info">
+            <div class="info-card">
+              <h3>Description</h3>
+              <p>DirectMind is a comprehensive browser security extension that provides real-time protection against web-based threats. Our multi-layer security system monitors URLs, analyzes behavior patterns, scans downloads, and detects malicious scripts to keep you safe while browsing.</p>
+              <p>With advanced threat detection capabilities including crypto mining prevention, keylogger detection, and phishing protection, DirectMind acts as your personal security guardian on the web.</p>
+            </div>
+
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                  </svg>
+                </div>
+                <div class="info-content">
+                  <h4>App Name</h4>
+                  <p>DirectMind</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/>
+                  </svg>
+                </div>
+                <div class="info-content">
+                  <h4>Version</h4>
+                  <p>1.0.0</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                  </svg>
+                </div>
+                <div class="info-content">
+                  <h4>Creator</h4>
+                  <p>Jeremy Topaka</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
+                  </svg>
+                </div>
+                <div class="info-content">
+                  <h4>Company</h4>
+                  <p>Jerttech</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                  </svg>
+                </div>
+                <div class="info-content">
+                  <h4>Country</h4>
+                  <p>USA</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                  </svg>
+                </div>
+                <div class="info-content">
+                  <h4>Contact</h4>
+                  <p><a href="mailto:support@directmind.com" class="contact-link">support@directmind.com</a></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <h3>Features</h3>
+              <ul class="feature-list">
+                <li>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+                  Real-time URL threat detection
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+                  Crypto mining script prevention
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+                  Keylogger and clipboard hijacking detection
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+                  Advanced behavior analysis
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+                  Download file scanning
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+                  Gmail integration for email security
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+                  Customizable protection levels
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+                  Comprehensive threat history tracking
+                </li>
+              </ul>
+            </div>
+
+            <div class="info-card copyright">
+              <p>&copy; 2026 Jerttech. All rights reserved.</p>
+              <p class="legal-text">DirectMind is committed to protecting your online security and privacy.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+  </div>
+
+  <!-- Admin Auth Modal -->
+  <div id="admin-auth-modal" class="auth-modal">
+    <div class="auth-modal-content">
+      <h2>Admin Access</h2>
+      <div class="auth-field">
+        <label for="auth-country">Country</label>
+        <input type="text" id="auth-country" placeholder="Enter country">
+      </div>
+      <div class="auth-field">
+        <label for="auth-passcode">Passcode</label>
+        <input type="password" id="auth-passcode" placeholder="Enter passcode">
+      </div>
+      <div class="auth-buttons">
+        <button id="auth-cancel" class="btn">Cancel</button>
+        <button id="auth-submit" class="btn btn-primary">Verify</button>
+      </div>
+      <p id="auth-error" class="auth-error"></p>
+    </div>
   </div>
 
   <script src="settings.js"></script>

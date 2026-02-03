@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DirectMind - Settings Screenshot</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0f0f1a;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: white;
+    }
+    .screenshot-wrapper {
+      width: 1280px;
+      height: 800px;
+      margin: 0 auto;
+      display: flex;
+    }
+    .sidebar {
+      width: 260px;
+      background: #1a1a2e;
+      border-right: 1px solid rgba(255,255,255,0.1);
+      padding: 20px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .logo-text {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.7);
+      transition: all 0.2s;
+    }
+    .nav-item:hover {
+      background: rgba(76, 175, 80, 0.1);
+      color: white;
+    }
+    .nav-item.active {
+      background: rgba(76, 175, 80, 0.2);
+      color: #4CAF50;
+    }
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+    .setting-group {
+      background: #1a1a2e;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 24px;
+    }
+    .setting-group h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #4CAF50;
+    }
+    .setting-description {
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .toggle-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      background: rgba(76, 175, 80, 0.05);
+      border-radius: 8px;
+    }
+    .toggle-label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toggle-label strong {
+      font-size: 15px;
+    }
+    .toggle-label span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+    }
+    .toggle-switch {
+      width: 50px;
+      height: 26px;
+      background: #4CAF50;
+      border-radius: 13px;
+      position: relative;
+    }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: 50%;
+      top: 2px;
+      right: 2px;
+      transition: all 0.3s;
+    }
+    .stats-display {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .stat-card {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(56, 142, 60, 0.1) 100%);
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 36px;
+      font-weight: 700;
+      color: #4CAF50;
+      margin-bottom: 8px;
+    }
+    .stat-text {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="screenshot-wrapper">
+    <div class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">🛡️</div>
+        <div class="logo-text">DirectMind</div>
+      </div>
+      <div class="nav-item active">⚙️ General</div>
+      <div class="nav-item">🛡️ Detection</div>
+      <div class="nav-item">📧 Gmail</div>
+      <div class="nav-item">✓ Whitelist</div>
+      <div class="nav-item">🕐 History</div>
+      <div class="nav-item">ℹ️ About</div>
+    </div>
+    <div class="main-content">
+      <h1>General Settings</h1>
+      
+      <div class="setting-group">
+        <h2>Protection Features</h2>
+        <p class="setting-description">Enable or disable specific protection features</p>
+        <div class="toggle-group">
+          <div class="toggle-item">
+            <div class="toggle-label">
+              <strong>URL Threat Detection</strong>
+              <span>Check URLs against blacklists and threat intelligence</span>
+            </div>
+            <div class="toggle-switch"></div>
+          </div>
+          <div class="toggle-item">
+            <div class="toggle-label">
+              <strong>Behavior Analysis</strong>
+              <span>Monitor JavaScript for suspicious activities</span>
+            </div>
+            <div class="toggle-switch"></div>
+          </div>
+          <div class="toggle-item">
+            <div class="toggle-label">
+              <strong>File Scanning</strong>
+              <span>Scan downloaded files for malware</span>
+            </div>
+            <div class="toggle-switch"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h2>Protection Statistics</h2>
+        <p class="setting-description">Your security overview</p>
+        <div class="stats-display">
+          <div class="stat-card">
+            <div class="stat-number">342</div>
+            <div class="stat-text">Threats Blocked</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">87</div>
+            <div class="stat-text">This Week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-text">Protected</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

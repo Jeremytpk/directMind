@@ -14,6 +14,19 @@
     enableApiChecks: true
   };
 
+  // Gmail settings
+  let gmailSettings = {
+    enableImportantDetection: true,
+    enableUnsubscribeSuggestions: true,
+    enableAutoDelete: true,
+    enableImportantNotifications: true,
+    engagementThreshold: 40
+  };
+
+  // Gmail data
+  let engagementData = {};
+  let autoDeleteRules = [];
+
   // Admin access state
   let adminUnlocked = false;
   let clickCount = 0;
@@ -30,6 +43,9 @@
     // Load settings
     await loadSettings();
 
+    // Load Gmail settings
+    await loadGmailSettings();
+
     // Load whitelist
     await loadWhitelist();
 
@@ -38,6 +54,9 @@
 
     // Set up event listeners
     setupEventListeners();
+
+    // Set up Gmail event listeners
+    setupGmailEventListeners();
 
     // Set up admin access
     setupAdminAccess();
@@ -230,6 +249,163 @@
         </div>
       `;
     }).join('');
+  }
+
+  /**
+   * Load Gmail settings from storage
+   */
+  async function loadGmailSettings() {
+    return new Promise((resolve) => {
+      chrome.storage.local.get(['gmailSettings', 'engagementData', 'autoDeleteRules'], (result) => {
+        if (result.gmailSettings) {
+          gmailSettings = { ...gmailSettings, ...result.gmailSettings };
+        }
+        engagementData = result.engagementData || {};
+        autoDeleteRules = result.autoDeleteRules || [];
+
+        // Update UI
+        updateGmailSettingsUI();
+        updateEngagementStats();
+        renderAutoDeleteRules();
+
+        resolve();
+      });
+    });
+  }
+
+  /**
+   * Update Gmail settings UI from state
+   */
+  function updateGmailSettingsUI() {
+    document.getElementById('enableImportantDetection').checked = gmailSettings.enableImportantDetection;
+    document.getElementById('enableUnsubscribeSuggestions').checked = gmailSettings.enableUnsubscribeSuggestions;
+    document.getElementById('enableAutoDelete').checked = gmailSettings.enableAutoDelete;
+    document.getElementById('enableImportantNotifications').checked = gmailSettings.enableImportantNotifications;
+
+    const thresholdSlider = document.getElementById('engagementThreshold');
+    const thresholdValue = document.getElementById('engagementThresholdValue');
+    thresholdSlider.value = gmailSettings.engagementThreshold;
+    thresholdValue.textContent = gmailSettings.engagementThreshold + '%';
+  }
+
+  /**
+   * Save Gmail settings to storage
+   */
+  async function saveGmailSettings() {
+    return new Promise((resolve) => {
+      chrome.storage.local.set({ gmailSettings }, resolve);
+    });
+  }
+
+  /**
+   * Update engagement statistics display
+   */
+  function updateEngagementStats() {
+    const totalSenders = Object.keys(engagementData).length;
+    const lowEngagement = Object.entries(engagementData).filter(([_, data]) => {
+      if (data.received < 2) return false;
+      const openRate = data.opened / (data.received || 1);
+      return openRate < 0.4;
+    }).length;
+
+    document.getElementById('total-senders').textContent = totalSenders;
+    document.getElementById('low-engagement-count').textContent = lowEngagement;
+    document.getElementById('autodelete-count').textContent = autoDeleteRules.length;
+  }
+
+  /**
+   * Render auto-delete rules list
+   */
+  function renderAutoDeleteRules() {
+    const container = document.getElementById('autodelete-rules');
+
+    if (autoDeleteRules.length === 0) {
+      container.innerHTML = '<div class="empty-state">No auto-delete rules set</div>';
+      return;
+    }
+
+    container.innerHTML = autoDeleteRules.map(email => `
+      <div class="autodelete-item">
+        <span class="email">${escapeHtml(email)}</span>
+        <button class="remove-btn" data-email="${escapeHtml(email)}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+    `).join('');
+
+    // Add remove handlers
+    container.querySelectorAll('.remove-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.email;
+        autoDeleteRules = autoDeleteRules.filter(e => e !== email);
+        await chrome.storage.local.set({ autoDeleteRules });
+        renderAutoDeleteRules();
+        updateEngagementStats();
+      });
+    });
+  }
+
+  /**
+   * Set up Gmail-specific event listeners
+   */
+  function setupGmailEventListeners() {
+    // Gmail toggles
+    ['enableImportantDetection', 'enableUnsubscribeSuggestions', 'enableAutoDelete', 'enableImportantNotifications'].forEach(id => {
+      document.getElementById(id).addEventListener('change', async (e) => {
+        gmailSettings[id] = e.target.checked;
+        await saveGmailSettings();
+      });
+    });
+
+    // Engagement threshold slider
+    const thresholdSlider = document.getElementById('engagementThreshold');
+    const thresholdValue = document.getElementById('engagementThresholdValue');
+
+    thresholdSlider.addEventListener('input', (e) => {
+      thresholdValue.textContent = e.target.value + '%';
+    });
+
+    thresholdSlider.addEventListener('change', async (e) => {
+      gmailSettings.engagementThreshold = parseInt(e.target.value);
+      await saveGmailSettings();
+    });
+
+    // Add auto-delete rule
+    document.getElementById('add-autodelete').addEventListener('click', async () => {
+      const input = document.getElementById('autodelete-input');
+      const email = input.value.trim().toLowerCase();
+
+      if (!email) return;
+
+      // Validate email format
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter a valid email address');
+        return;
+      }
+
+      if (autoDeleteRules.includes(email)) {
+        alert('This email is already in the auto-delete list');
+        return;
+      }
+
+      autoDeleteRules.push(email);
+      await chrome.storage.local.set({ autoDeleteRules });
+      input.value = '';
+      renderAutoDeleteRules();
+      updateEngagementStats();
+    });
+
+    // Clear engagement data
+    document.getElementById('clear-engagement').addEventListener('click', async () => {
+      if (confirm('Are you sure you want to reset all engagement data? This cannot be undone.')) {
+        engagementData = {};
+        await chrome.storage.local.set({ engagementData });
+        updateEngagementStats();
+        alert('Engagement data has been reset');
+      }
+    });
   }
 
   /**

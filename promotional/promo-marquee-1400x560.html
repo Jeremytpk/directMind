@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DirectMind - Marquee Promotional Tile 1400x560</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .marquee {
+      width: 1400px;
+      height: 560px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .marquee::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+    }
+    .left-content {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+      color: white;
+    }
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .logo-icon {
+      width: 100px;
+      height: 100px;
+      background: white;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      font-size: 60px;
+    }
+    h1 {
+      font-size: 64px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .tagline {
+      font-size: 24px;
+      opacity: 0.95;
+      margin-bottom: 30px;
+      line-height: 1.5;
+      max-width: 600px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 600px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      padding: 12px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+    }
+    .feature-icon {
+      width: 32px;
+      height: 32px;
+      background: #4CAF50;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .right-content {
+      position: relative;
+      z-index: 1;
+      width: 450px;
+    }
+    .demo-browser {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+    .browser-bar {
+      background: #e8e8e8;
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .browser-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ccc;
+    }
+    .browser-content {
+      padding: 30px;
+      background: #0f0f1a;
+    }
+    .protection-badge {
+      background: rgba(76, 175, 80, 0.2);
+      border: 2px solid #4CAF50;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      color: white;
+    }
+    .shield-large {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+    .protected-text {
+      font-size: 24px;
+      font-weight: 600;
+      color: #4CAF50;
+      margin-bottom: 8px;
+    }
+    .protected-subtext {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+    }
+    .stats-mini {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-mini {
+      text-align: center;
+    }
+    .stat-mini-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #4CAF50;
+    }
+    .stat-mini-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="marquee">
+    <div class="left-content">
+      <div class="logo-section">
+        <div class="logo-icon">🛡️</div>
+        <div>
+          <h1>DirectMind</h1>
+        </div>
+      </div>
+      <p class="tagline">Your comprehensive browser security guardian protecting you from malicious websites, suspicious scripts, and dangerous downloads</p>
+      <div class="features">
+        <div class="feature-item">
+          <div class="feature-icon">✓</div>
+          <span>Real-time Protection</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✓</div>
+          <span>Crypto Mining Block</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✓</div>
+          <span>Keylogger Detection</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✓</div>
+          <span>Gmail Security</span>
+        </div>
+      </div>
+    </div>
+    <div class="right-content">
+      <div class="demo-browser">
+        <div class="browser-bar">
+          <div class="browser-dot"></div>
+          <div class="browser-dot"></div>
+          <div class="browser-dot"></div>
+        </div>
+        <div class="browser-content">
+          <div class="protection-badge">
+            <div class="shield-large">🛡️</div>
+            <div class="protected-text">PROTECTED</div>
+            <div class="protected-subtext">All systems secure</div>
+            <div class="stats-mini">
+              <div class="stat-mini">
+                <div class="stat-mini-value">342</div>
+                <div class="stat-mini-label">BLOCKED</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-value">100%</div>
+                <div class="stat-mini-label">SECURE</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-value">24/7</div>
+                <div class="stat-mini-label">ACTIVE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

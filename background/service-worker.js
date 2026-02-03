@@ -216,6 +216,59 @@ async function handleMessage(message, sender, sendResponse) {
       sendResponse(report);
       break;
 
+    case 'GMAIL_FINDING':
+      // Handle Gmail-specific security findings
+      const gmailThreat = threatDetector.handleBehaviorFinding({
+        ...message.finding,
+        source: 'gmail'
+      });
+
+      if (gmailThreat && ['critical', 'high'].includes(gmailThreat.severity)) {
+        // Show notification for Gmail threats
+        chrome.notifications.create({
+          type: 'basic',
+          iconUrl: chrome.runtime.getURL('icons/icon128.png'),
+          title: 'DirectMind - Gmail Security Alert',
+          message: gmailThreat.details?.message || 'Security issue detected in Gmail',
+          priority: 2
+        });
+
+        if (sender.tab) {
+          updateBadge(sender.tab.id, 'warning');
+        }
+      }
+
+      sendResponse({ received: true });
+      break;
+
+    case 'GET_ENGAGEMENT_DATA':
+      // Get email engagement data for smart features
+      chrome.storage.local.get(['engagementData', 'autoDeleteRules'], (result) => {
+        sendResponse({
+          engagementData: result.engagementData || {},
+          autoDeleteRules: result.autoDeleteRules || []
+        });
+      });
+      break;
+
+    case 'NOTIFY_IMPORTANT_EMAIL':
+      // Show notification for important email
+      chrome.notifications.create({
+        type: 'basic',
+        iconUrl: chrome.runtime.getURL('icons/icon128.png'),
+        title: 'DirectMind - Important Email',
+        message: message.details?.message || 'You have an important email',
+        priority: 1
+      });
+      sendResponse({ received: true });
+      break;
+
+    case 'GMAIL_SMART_ACTION':
+      // Log smart email actions for analytics
+      console.log('DirectMind: Gmail smart action:', message.action, message.details);
+      sendResponse({ received: true });
+      break;
+
     default:
       sendResponse({ error: 'Unknown message type' });
   }
